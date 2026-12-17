@@ -1,202 +1,324 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardHeader, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { CommandMenu } from "@/components/command-menu";
-import { Metadata } from "next";
-import { Section } from "@/components/ui/section";
-import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { RESUME_DATA } from "@/data/resume-data";
-import { ProjectCard } from "@/components/project-card";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { RESUME_DATA, type ExperienceItem } from "@/data/resume-data";
+import { PrintButton } from "@/components/print-button";
+import { GoogleLogo, MetaLogo } from "@/components/company-logos";
 
-export const metadata: Metadata = {
-  title: `${RESUME_DATA.name} | ${RESUME_DATA.about}`,
-  description: RESUME_DATA.summary,
-};
+function CompanyMark({ logo }: { logo?: ExperienceItem["logo"] }) {
+  if (logo === "google") {
+    return (
+      <GoogleLogo className="h-[14px] w-[14px] shrink-0 text-zinc-950 print:h-[9.5pt] print:w-[9.5pt]" />
+    );
+  }
+  if (logo === "meta") {
+    return (
+      <MetaLogo className="h-[18px] w-[18px] shrink-0 text-zinc-950 print:h-[11.5pt] print:w-[11.5pt]" />
+    );
+  }
+  return null;
+}
+
+function ResumeSection({
+  id,
+  title,
+  anchor = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  anchor?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={
+        anchor
+          ? "mt-9 grid grid-cols-1 gap-y-5 border-t-2 border-zinc-950 pt-9 sm:mt-11 sm:pt-11 md:grid-cols-[172px_1fr] md:gap-x-10 print:mt-5 print:grid-cols-[124px_1fr] print:gap-x-8 print:pt-5"
+          : "mt-10 grid grid-cols-1 gap-y-5 border-t border-zinc-200 pt-9 sm:mt-12 sm:pt-10 md:grid-cols-[172px_1fr] md:gap-x-10 print:mt-5 print:grid-cols-[124px_1fr] print:gap-x-8 print:pt-4"
+      }
+    >
+      <h2
+        id={`${id}-heading`}
+        className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400 md:pt-[5px] print:pt-[2px] print:text-[8pt] print:text-zinc-500"
+      >
+        {title}
+      </h2>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
 
 export default function Page() {
   return (
-    <main className="container relative mx-auto scroll-my-12 overflow-auto p-4 print:p-12 md:p-16">
-      <section className="mx-auto w-full max-w-2xl space-y-8 bg-white print:space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex-1 space-y-1.5">
-            <h1 className="text-2xl font-bold">{RESUME_DATA.name}</h1>
-            <p className="max-w-md text-pretty font-mono text-sm text-muted-foreground">
-              {RESUME_DATA.about}
-            </p>
-            <p className="max-w-md items-center text-pretty font-mono text-xs text-muted-foreground">
-              <a
-                className="inline-flex gap-x-1.5 align-baseline leading-none hover:underline"
-                href={RESUME_DATA.locationLink}
-                target="_blank"
-              >
-                <GlobeIcon className="h-3 w-3" />
-                {RESUME_DATA.location}
-              </a>
-            </p>
-            <div className="flex gap-x-1 pt-1 font-mono text-sm text-muted-foreground print:hidden">
-              {RESUME_DATA.contact.email ? (
-                <Button
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`mailto:${RESUME_DATA.contact.email}`}>
-                    <MailIcon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <Button
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={`tel:${RESUME_DATA.contact.tel}`}>
-                    <PhoneIcon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ) : null}
-              {RESUME_DATA.contact.social.map((social) => (
-                <Button
-                  key={social.name}
-                  className="h-8 w-8"
-                  variant="outline"
-                  size="icon"
-                  asChild
-                >
-                  <a href={social.url}>
-                    <social.icon className="h-4 w-4" />
-                  </a>
-                </Button>
-              ))}
-            </div>
-            <div className="hidden flex-col gap-x-1 font-mono text-sm text-muted-foreground print:flex">
-              {RESUME_DATA.contact.email ? (
-                <a href={`mailto:${RESUME_DATA.contact.email}`}>
-                  <span className="underline">{RESUME_DATA.contact.email}</span>
-                </a>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <a href={`tel:${RESUME_DATA.contact.tel}`}>
-                  <span className="underline">{RESUME_DATA.contact.tel}</span>
-                </a>
-              ) : null}
-            </div>
-          </div>
-
-          <Avatar className="h-28 w-28">
-            <AvatarImage alt={RESUME_DATA.name} src={RESUME_DATA.avatarUrl} />
-            <AvatarFallback>{RESUME_DATA.initials}</AvatarFallback>
-          </Avatar>
-        </div>
-        <Section>
-          <h2 className="text-xl font-bold">About</h2>
-          <p className="text-pretty font-mono text-sm text-muted-foreground">
-            {RESUME_DATA.summary}
-          </p>
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Work Experience</h2>
-          {RESUME_DATA.work.map((work) => {
-            return (
-              <Card key={work.company}>
-                <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="inline-flex items-center justify-center gap-x-1 font-semibold leading-none">
-                      <a className="hover:underline" href={work.link}>
-                        {work.company}
-                      </a>
-
-                      <span className="inline-flex gap-x-1">
-                        {work.badges.map((badge) => (
-                          <Badge
-                            variant="secondary"
-                            className="align-middle text-xs"
-                            key={badge}
-                          >
-                            {badge}
-                          </Badge>
-                        ))}
-                      </span>
-                    </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
-                      {work.start} - {work.end}
-                    </div>
-                  </div>
-
-                  <h4 className="font-mono text-sm leading-none">
-                    {work.title}
-                  </h4>
-                </CardHeader>
-                <CardContent className="mt-2 text-xs">
-                  {work.description}
-                </CardContent>
-              </Card>
-            );
-          })}
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Education</h2>
-          {RESUME_DATA.education.map((education) => {
-            return (
-              <Card key={education.school}>
-                <CardHeader>
-                  <div className="flex items-center justify-between gap-x-2 text-base">
-                    <h3 className="font-semibold leading-none">
-                      {education.school}
-                    </h3>
-                    <div className="text-sm tabular-nums text-gray-500">
-                      {education.start} - {education.end}
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="mt-2">{education.degree}</CardContent>
-              </Card>
-            );
-          })}
-        </Section>
-        <Section>
-          <h2 className="text-xl font-bold">Skills</h2>
-          <div className="flex flex-wrap gap-1">
-            {RESUME_DATA.skills.map((skill) => {
-              return <Badge key={skill}>{skill}</Badge>;
-            })}
-          </div>
-        </Section>
-
-        <Section className="print-force-new-page scroll-mb-16">
-          <h2 className="text-xl font-bold">Projects</h2>
-          <div className="-mx-3 grid grid-cols-1 gap-3 print:grid-cols-3 print:gap-2 md:grid-cols-2 lg:grid-cols-3">
-            {RESUME_DATA.projects.map((project) => {
-              return (
-                <ProjectCard
-                  key={project.title}
-                  title={project.title}
-                  description={project.description}
-                  tags={project.techStack}
-                  link={"link" in project ? project.link.href : undefined}
-                />
-              );
-            })}
-          </div>
-        </Section>
-      </section>
-
-      <CommandMenu
-        links={[
-          {
-            url: RESUME_DATA.personalWebsiteUrl,
-            title: "Personal Website",
-          },
-          ...RESUME_DATA.contact.social.map((socialMediaLink) => ({
-            url: socialMediaLink.url,
-            title: socialMediaLink.name,
-          })),
-        ]}
+    <div className="min-h-screen bg-white text-zinc-950">
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-zinc-950 print:h-[2px]"
       />
-    </main>
+
+      <main className="mx-auto max-w-[820px] px-6 py-12 sm:px-10 sm:py-20 print:max-w-none print:px-0 print:py-0">
+        {/* Masthead */}
+        <header className="print:pt-3">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h1 className="text-[2.25rem] font-bold leading-[1.03] tracking-[-0.04em] text-zinc-950 sm:text-[3.25rem] print:text-[24pt]">
+                {RESUME_DATA.name}
+              </h1>
+              <p className="mt-2.5 text-[15px] font-medium tracking-[-0.01em] text-zinc-600 sm:text-[17px] print:mt-1 print:text-[10.5pt]">
+                <span>{RESUME_DATA.role}</span>
+                <span aria-hidden="true" className="mx-2 text-zinc-300">
+                  /
+                </span>
+                <span className="text-zinc-500">{RESUME_DATA.location}</span>
+              </p>
+            </div>
+
+            <div className="shrink-0 pt-1.5">
+              <PrintButton />
+            </div>
+          </div>
+
+          <nav
+            aria-label="Contact and links"
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] text-zinc-600 print:mt-3 print:gap-x-4 print:text-[8.5pt]"
+          >
+            <a
+              href={`mailto:${RESUME_DATA.email}`}
+              className="transition-colors hover:text-zinc-950 hover:underline hover:decoration-zinc-950 hover:underline-offset-4"
+            >
+              {RESUME_DATA.email}
+            </a>
+
+            <a
+              href={RESUME_DATA.website.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-0.5 transition-colors hover:text-zinc-950"
+            >
+              <span className="group-hover:underline group-hover:decoration-zinc-950 group-hover:underline-offset-4">
+                {RESUME_DATA.website.label}
+              </span>
+              <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform group-hover:translate-x-[1px] group-hover:-translate-y-[1px] group-hover:text-zinc-950 print:hidden" />
+            </a>
+
+            {RESUME_DATA.socials.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-0.5 transition-colors hover:text-zinc-950"
+              >
+                <span className="group-hover:underline group-hover:decoration-zinc-950 group-hover:underline-offset-4">
+                  <span className="print:hidden">{social.name}</span>
+                  <span className="hidden print:inline">{social.label}</span>
+                </span>
+                <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform group-hover:translate-x-[1px] group-hover:-translate-y-[1px] group-hover:text-zinc-950 print:hidden" />
+              </a>
+            ))}
+          </nav>
+        </header>
+
+        {/* Experience */}
+        <ResumeSection id="experience" title="Experience" anchor>
+          <div className="divide-y divide-zinc-100">
+            {RESUME_DATA.experience.map((role, index) => (
+              <article
+                key={role.company}
+                className={`break-inside-avoid ${
+                  index === 0 ? "pb-7 print:pb-3.5" : "py-7 print:py-3.5"
+                } last:pb-0`}
+              >
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <div>
+                    <h3 className="inline-flex items-center gap-2 text-[18px] font-semibold tracking-[-0.02em] text-zinc-950 print:text-[11pt]">
+                      <CompanyMark logo={role.logo} />
+                      <span>{role.company}</span>
+                    </h3>
+                    <p className="mt-0.5 text-[14px] font-medium text-zinc-700 print:text-[9.5pt]">
+                      {role.position}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-baseline gap-2.5 sm:flex-col sm:items-end sm:gap-0.5">
+                    <span className="font-mono text-[12px] tabular-nums text-zinc-500 print:text-[8.5pt]">
+                      {role.start} — {role.end}
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-400 print:text-[8pt]">
+                      {role.location}
+                    </span>
+                  </div>
+                </div>
+
+                <ul className="mt-3.5 space-y-2.5 text-[14.5px] leading-[1.65] text-zinc-600 print:mt-2 print:space-y-1.5 print:text-[8.8pt] print:leading-[1.45]">
+                  {role.highlights.map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[1px] select-none font-mono text-zinc-300 print:text-zinc-400"
+                      >
+                        —
+                      </span>
+                      <span className="text-pretty">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </ResumeSection>
+
+        {/* Education */}
+        <ResumeSection id="education" title="Education">
+          <div className="space-y-6 print:space-y-3">
+            {RESUME_DATA.education.map((edu) => (
+              <article
+                key={edu.institution}
+                className="break-inside-avoid flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+              >
+                <div>
+                  <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-zinc-950 print:text-[10.5pt]">
+                    {edu.institution}
+                  </h3>
+                  <p className="mt-0.5 text-[14px] text-zinc-600 print:text-[9pt]">
+                    {edu.degree} {edu.area}
+                    {edu.distinction ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="mx-2 text-zinc-300"
+                        >
+                          ·
+                        </span>
+                        <span className="font-medium text-zinc-900">
+                          {edu.distinction}
+                        </span>
+                      </>
+                    ) : null}
+                  </p>
+                </div>
+
+                <span className="shrink-0 font-mono text-[12px] tabular-nums text-zinc-500 print:text-[8.5pt]">
+                  {edu.start} — {edu.end}
+                </span>
+              </article>
+            ))}
+          </div>
+        </ResumeSection>
+
+        {/* Projects */}
+        <ResumeSection id="projects" title="Projects">
+          <div className="divide-y divide-zinc-100">
+            {RESUME_DATA.projects.map((project, index) => (
+              <article
+                key={project.name}
+                className={`break-inside-avoid ${
+                  index === 0 ? "pb-6 print:pb-3" : "py-6 print:py-3"
+                } last:pb-0`}
+              >
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-zinc-950 print:text-[10.5pt]">
+                    <span>{project.name}</span>
+                    {project.subtitle ? (
+                      <span className="ml-2 text-[13.5px] font-normal text-zinc-500 print:text-[9pt]">
+                        {project.subtitle}
+                      </span>
+                    ) : null}
+                  </h3>
+
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex shrink-0 items-center gap-0.5 font-mono text-[12px] text-zinc-500 transition-colors hover:text-zinc-950 print:text-[8.5pt]"
+                  >
+                    <span className="group-hover:underline group-hover:decoration-zinc-950 group-hover:underline-offset-4">
+                      {project.linkLabel}
+                    </span>
+                    <ArrowUpRight className="h-3 w-3 text-zinc-400 transition-transform group-hover:translate-x-[1px] group-hover:-translate-y-[1px] group-hover:text-zinc-950 print:hidden" />
+                  </a>
+                </div>
+
+                <ul className="mt-3 space-y-2 text-[14.5px] leading-[1.65] text-zinc-600 print:mt-1.5 print:space-y-1 print:text-[8.8pt] print:leading-[1.45]">
+                  {project.highlights.map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[1px] select-none font-mono text-zinc-300 print:text-zinc-400"
+                      >
+                        —
+                      </span>
+                      <span className="text-pretty">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </ResumeSection>
+
+        {/* Technologies */}
+        <ResumeSection id="technologies" title="Technologies">
+          <dl className="space-y-3 print:space-y-1.5">
+            {RESUME_DATA.technologies.map((group) => (
+              <div
+                key={group.label}
+                className="grid grid-cols-1 gap-1 sm:grid-cols-[120px_1fr] sm:items-baseline sm:gap-4 print:grid-cols-[100px_1fr]"
+              >
+                <dt className="font-mono text-[12px] font-medium text-zinc-500 print:text-[8.5pt]">
+                  {group.label}
+                </dt>
+                <dd className="text-[14.5px] leading-[1.6] text-zinc-900 print:text-[9pt]">
+                  {group.items.join(", ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </ResumeSection>
+
+        {/* Leadership */}
+        <ResumeSection id="leadership" title="Leadership">
+          <div className="space-y-6 print:space-y-3">
+            {RESUME_DATA.leadership.map((item) => (
+              <article key={item.role} className="break-inside-avoid">
+                <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <div>
+                    <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-zinc-950 print:text-[10pt]">
+                      {item.role}
+                    </h3>
+                    <p className="text-[13.5px] text-zinc-500 print:text-[8.8pt]">
+                      {item.organization}
+                    </p>
+                  </div>
+
+                  <span className="shrink-0 font-mono text-[12px] tabular-nums text-zinc-500 print:text-[8.5pt]">
+                    {item.period}
+                  </span>
+                </div>
+
+                <p className="mt-2 text-pretty text-[14px] leading-[1.65] text-zinc-600 print:mt-1 print:text-[8.8pt] print:leading-[1.45]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </ResumeSection>
+
+        {/* Footer */}
+        <footer className="mt-16 flex items-center justify-between border-t border-zinc-200 pt-6 font-mono text-[11px] text-zinc-400 print:hidden">
+          <span>
+            {RESUME_DATA.name} · {RESUME_DATA.location}
+          </span>
+          <a
+            href={RESUME_DATA.website.href}
+            className="transition-colors hover:text-zinc-950"
+          >
+            {RESUME_DATA.website.label}
+          </a>
+        </footer>
+      </main>
+    </div>
   );
 }

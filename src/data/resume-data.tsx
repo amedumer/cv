@@ -1,250 +1,197 @@
-import ConsultlyLogo from "../images/logos/consultly.svg";
-import AmbitLogo from "../images/logos/ambit.png";
-import BarepapersLogo from "../images/logos/barepapers.svg";
-import BimLogo from "../images/logos/bim.png";
-import CDGOLogo from "../images/logos/cdgo.png";
-import ClevertechLogo from "../images/logos/clevertech.png";
-import EvercastLogo from "../images/logos/evercast.svg";
-import Howdy from "../images/logos/howdy.png";
-import JarockiMeLogo from "../images/logos/jarocki.svg";
-import JojoMobileLogo from "../images/logos/jojomobile.png";
-import MonitoLogo from "../images/logos/monito.svg";
-import MobileVikingsLogo from "../images/logos/mv.png";
-import NSNLogo from "../images/logos/nsn.svg";
-import ParabolLogo from "../images/logos/parabol.svg";
-import TastyCloudLogo from "../images/logos/tastycloud.png";
-import YearProgressLogo from "../images/logos/yearprogress.svg";
-import MetaLogo from "../images/logos/meta.svg";
-import Minimal from "../images/logos/minimal.svg";
-import { GitHubIcon } from "@/components/icons/GitHubIcon";
-import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
-import { XIcon } from "@/components/icons/XIcon";
-import { CVIcon } from "@/components/icons/CVIcon";
+import React from "react";
+
+export interface ExperienceItem {
+  company: string;
+  logo?: "google" | "meta";
+  position: string;
+  location: string;
+  start: string;
+  end: string;
+  highlights: React.ReactNode[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  area: string;
+  distinction?: string;
+  start: string;
+  end: string;
+}
+
+export interface ProjectItem {
+  name: string;
+  subtitle?: string;
+  linkLabel: string;
+  href: string;
+  highlights: string[];
+}
+
+export interface TechnologyGroup {
+  label: string;
+  items: string[];
+}
+
+export interface LeadershipItem {
+  role: string;
+  organization: string;
+  period: string;
+  description: string;
+}
+
+const inlineLinkClass =
+  "font-medium text-zinc-950 underline decoration-zinc-300 underline-offset-[3px] transition-colors hover:decoration-zinc-950";
 
 export const RESUME_DATA = {
   name: "Omer Kayabasi",
-  initials: "OK",
+  role: "Senior Forward Deployed Engineer",
   location: "London, UK",
-  locationLink: "https://www.google.com/maps/place/London",
-  about:
-    "Full Stack Engineer focused on building products with extra attention to details",
-  summary: "I press keys on the keyboard.",
-  avatarUrl: "https://avatars.githubusercontent.com/u/69629296?v=4",
-  personalWebsiteUrl: "https://ahmetomer.me",
-  contact: {
-    email: "omer.kayabasi23@imperial.ac.uk",
-    tel: "+0",
-    social: [
-      {
-        name: "GitHub",
-        url: "https://github.com/amedumer",
-        icon: GitHubIcon,
-      },
-      {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/in/omerkayabasi/",
-        icon: LinkedInIcon,
-      },
-      {
-        name: "X",
-        url: "https://x.com/amedumer_",
-        icon: XIcon,
-      },
-      {
-        name: "CV",
-        url: "https://drive.google.com/file/d/1gaH_Q5T9auN-eGx9pZWMecbMIK_7UUR4/view",
-        icon: CVIcon,
-      },
-    ],
+  website: {
+    label: "kayabasi.co.uk",
+    href: "https://kayabasi.co.uk/",
   },
+  email: "omerkayabasi212@gmail.com",
+  socials: [
+    {
+      name: "LinkedIn",
+      label: "linkedin.com/in/omerkayabasi",
+      href: "https://www.linkedin.com/in/omerkayabasi/",
+    },
+    {
+      name: "GitHub",
+      label: "github.com/amedumer",
+      href: "https://github.com/amedumer",
+    },
+  ],
+  experience: [
+    {
+      company: "Google",
+      logo: "google",
+      position: "Senior Forward Deployed Engineer",
+      location: "London, UK",
+      start: "2027",
+      end: "Present",
+      highlights: [
+        "Driving end-to-end architecture and production deployment of enterprise Applied AI initiatives, transforming Gemini and Vertex AI prototypes into secure, scalable agentic workflows alongside customer engineering teams in the UK.",
+      ],
+    },
+    {
+      company: "Meta",
+      logo: "meta",
+      position: "Forward Deployed Engineer",
+      location: "London, UK",
+      start: "2024",
+      end: "2026",
+      highlights: [
+        "Embedded technical lead for 10+ strategic UK partners across ecommerce, fintech, and retail, aligning engineering and executive stakeholders to drive adoption of Meta’s Ads and AI solutions.",
+        "Owned end-to-end solution architecture, system design trade-offs, and production API delivery, partnering directly with client engineering teams and internal Sales, Product, and Engineering.",
+      ],
+    },
+    {
+      company: "Millicent Labs",
+      position: "Software Engineer",
+      location: "London, UK",
+      start: "2022",
+      end: "2024",
+      highlights: [
+        "Designed and implemented cloud-native payment and blockchain systems, including scalable microservices and mobile-first architectures.",
+        <React.Fragment key="lofthub">
+          Developed{" "}
+          <a
+            href="https://finance.yahoo.com/news/millicent-labs-takes-top-honors-124000481.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={inlineLinkClass}
+          >
+            LOFTHub
+          </a>
+          , a decentralized FX exchange enabling low-cost cross-border payments
+          in EMDE currencies.
+        </React.Fragment>,
+        <React.Fragment key="techsprint">
+          Contributed to LOFTHub being recognized as the{" "}
+          <span className="font-medium text-zinc-950">
+            top solution at the BIS / RBI G20 TechSprint 2023
+          </span>
+          , partnering with product and business stakeholders to translate
+          regulatory requirements into production system designs.
+        </React.Fragment>,
+      ],
+    },
+  ] satisfies ExperienceItem[],
   education: [
     {
-      school: "Imperial College London",
-      degree: "Master's Degree in Software Engineering",
+      institution: "Imperial College London",
+      degree: "MSc",
+      area: "Computing (Software Engineering)",
+      distinction: "Distinction",
       start: "2023",
       end: "2024",
     },
     {
-      school: "Sabanci University",
-      degree: "Bachelor's Degree in Computer Engineering",
+      institution: "Sabanci University",
+      degree: "BSc",
+      area: "Computer Science",
+      distinction: "3.9 GPA",
       start: "2019",
       end: "2023",
     },
-    {
-      school: "Sabanci University",
-      degree: "Associate's Degree in Decision and Behavioral Sciences",
-      start: "2019",
-      end: "2023",
-    },
-  ],
-  work: [
-    {
-      company: "Meta",
-      link: "https://about.meta.com/",
-      badges: ["London"],
-      title: "Business Engineer",
-      logo: MetaLogo,
-      start: "2024",
-      end: "Now",
-      description:
-        "Design, plan and implement product integrations for Meta apps like Facebook, Instagram, and others with external clients",
-    },
-    {
-      company: "Millicent Labs",
-      link: "https://www.millicent.io",
-      badges: ["London"],
-      title: "Full Stack Developer",
-      logo: ClevertechLogo,
-      start: "2022",
-      end: "2024",
-      description:
-        "Led blockchain development, implemented cryptocurrency payment applications, and contributed to various software projects. Technologies: Java, Python, React, Blockchain",
-    },
-    {
-      company: "Sabanci University",
-      link: "https://sabanciuniv.edu",
-      badges: ["Turkey"],
-      title: "Learning & Teaching Assistant",
-      logo: ClevertechLogo,
-      start: "2020",
-      end: "2022",
-      description:
-        "Assisted in teaching computer science courses, engaged in research projects including a cryptographic suite for IoT devices. Technologies: C++, Python, Cryptography",
-    },
-  ],
-  skills: [
-    "Javascript",
-    "Typescript",
-    "Python",
-    "Dart",
-    "Go",
-    "C++",
-    "C#",
-    "Rust",
-    "SQL",
-    "Solidity",
-    "HTML",
-    "Django",
-    "Node.js",
-    "Mux",
-    "FastAPI",
-    "React.js",
-    "Next.js",
-    "SvelteKit",
-    "Bootstrap",
-    "Tailwind CSS",
-    "MUI",
-    "Flutter",
-    "Swift",
-    "Cosmos SDK",
-    "Firebase",
-    "AWS",
-    "Express",
-    "MongoDB",
-    "MySQL",
-    "Selenium",
-    "Nginx",
-  ],
-
+  ] satisfies EducationItem[],
   projects: [
     {
-      title: "Muallim",
-      techStack: [
+      name: "LTVision",
+      subtitle: "Meta Open Source",
+      linkLabel: "github.com/facebookincubator/LTVision",
+      href: "https://github.com/facebookincubator/LTVision",
+      highlights: [
+        "Contributed to Meta’s open-source Python library for predicted customer lifetime value (pLTV) modeling, helping businesses evaluate long-term user value and ROI.",
+        "Improved architecture, integration patterns, and documentation to support adoption by startups and analytics teams.",
+      ],
+    },
+    {
+      name: "Muallim",
+      linkLabel: "muallim.tech",
+      href: "https://muallim-eight.vercel.app/shareLecture/1e3650a8-f76c-4abf-998b-68385ea1af2c",
+      highlights: [
+        "Built an AI-driven system to analyse lecturers’ delivery in real time using speech recognition and ML, generating actionable feedback on pace, clarity, and content.",
+        "Designed evaluation logic to assess model outputs and personalize feedback grounded in educational psychology principles.",
+      ],
+    },
+  ] satisfies ProjectItem[],
+  technologies: [
+    {
+      label: "Programming",
+      items: [
+        "Python",
         "TypeScript",
-        "Next.js",
-        "Firebase",
-        "Tailwind CSS",
-        "Vercel",
+        "JavaScript",
+        "Go",
+        "Dart",
+        "C++",
+        "C#",
+        "LangChain",
+        "SQL",
       ],
-      description:
-        "AI lecture assistant for teachers, providing real-time feedback and insights on student engagement and performance.",
-      logo: ClevertechLogo,
-      link: {
-        label: "muallim.tech",
-        href: "https://muallim-eight.vercel.app/",
-      },
     },
     {
-      title: "Boring Counter",
-      techStack: [
-        "TypeScript",
-        "Next.js",
-        "Supabase",
-        "Tailwind CSS",
-        "Vercel",
-      ],
-      description: "ur gonna love this one",
-      logo: ClevertechLogo,
-      link: {
-        label: "boringcounter.com",
-        href: "https://boringcounter.com/",
-      },
+      label: "Languages",
+      items: ["English (Proficient)", "Turkish (Native)"],
+    },
+  ] satisfies TechnologyGroup[],
+  leadership: [
+    {
+      role: "Learning & Teaching Assistant",
+      organization: "Sabanci University",
+      period: "2020 — 2022",
+      description:
+        "Led labs for 350+ students across 5 computing and app development courses, mentoring students, managing schedules, and applying data-driven teaching methods.",
     },
     {
-      title: "UKVisaTimeline",
-      techStack: [
-        "SvelteKit",
-        "TypeScript",
-        "Pico.css",
-        "Pocketbase",
-        "Vercel",
-      ],
+      role: "Board Member",
+      organization: "suACM Computer Club, Sabanci University",
+      period: "2021 — 2022",
       description:
-        "A platform simplifying visa application processes through timeline tracking and insights, with a responsive and user-friendly interface.",
-      logo: ClevertechLogo,
-      link: {
-        label: "ukvisatimeline.com",
-        href: "https://ukvisatimeline.com/",
-      },
+        "Organized workshops with Tubitak and Peak Games, leading technical sessions on OpenCV, GitHub, and Selenium.",
     },
-    {
-      title: "Nakit",
-      techStack: [
-        "Cosmos SDK",
-        "IBC",
-        "Flutter",
-        "TEE",
-        "SE",
-        "QR codes",
-        "NFC",
-        "Bluetooth",
-      ],
-      description:
-        "Decentralized blockchain for offline transactions with Zero-Knowledge Proofs and a Flutter-based mobile app for transaction verification and offline authorization.",
-      logo: ClevertechLogo,
-      link: {
-        label: "nakit.dev",
-        href: "",
-      },
-    },
-    {
-      title: "Cekmece",
-      techStack: [
-        "React.js",
-        "Next.js",
-        "Node.js",
-        "Flutter",
-        "mySQL",
-        "Scrum",
-      ],
-      description:
-        "E-Commerce solution developed with a 5-member team, using a range of technologies and Scrum methodologies for iterative development.",
-      logo: ClevertechLogo,
-      link: {
-        label: "cekmece.com",
-        href: "",
-      },
-    },
-    {
-      title: "suEmpty",
-      techStack: ["Flutter"],
-      description:
-        "Mobile application for finding empty classrooms at Sabanci University, featuring customizable filters for day, time, and faculty.",
-      logo: ClevertechLogo,
-      link: {
-        label: "suempty.com",
-        href: "",
-      },
-    },
-  ],
+  ] satisfies LeadershipItem[],
 } as const;
